@@ -1,79 +1,177 @@
-#include <iostream>
-#include <fstream>
-#include <vector>
-#include <string>
+#include "rgb.h"
 using namespace std;
 
 // int checkColourr (string color1, string color2); 
+void SAVE (vector <string>& colorPair) {
+    string color = " nada ";
+    string file_name = "nothing";
 
+    ofstream saveFS;
+
+    cout << " Name your file ";
+    cin >> file_name;
+
+    saveFS.clear();
+    saveFS.open(file_name);
+    if(!saveFS.is_open()){
+      cerr<<"Unabble to create file. " <<endl;
+
+    }else{
+      for(size_t i = 0; i < colorPair.size(); i++){
+        saveFS << colorPair[i] <<endl;
+      }
+      saveFS.close();
+      cout << "File saved to " << file_name <<endl; 
+    }
+  }
 int main () {
 
-    string color1;
-    string color2;
-    // int checkColourr (color1, color2);
-    string LosColors [6] = {"Red", "Yellow", "Green", "Blue", "Purple", "Pink"};
-    int colorblindness = 0;
-    char retry = 'Y';
-    // int checkColourr = (color1, color2);
+int red;
+int blue;
+int green;
+THEColors color;
+vector <string> colorPair;
+string color1;
+string retry;
 
-    while (retry == 'Y' || retry == 'y') {
-    
-    cout << "Color blindness shows up in certain individuals, all with diverse color visibility. " << endl;
-    cout << "There are different types and severities of color blindness, the most common being deuteranomaly," << endl;
-    cout << "which is when an individual struggles with identifying green, yellow, and red, as they all will look the same.\n" << endl;
-    
-    cout << "Choose two colors from the following list to check which colorblindness is unable to destinguish between them!\n" << endl;
+do{
+cin >> red;
+cin >> blue;
+cin >> green;
 
-    for (int i = 0; i < 6; i++)
-    {
-      cout << LosColors [i] << endl;
+
+ color.updateCOLOR(red, green, blue);
+ color1 = color.getColor();
+
+colorPair.push_back(color1);
+cout << colorPair[0];
+
+cout << endl;
+  if(colorPair.size() > 1){
+    if(colorPair[0] == "Black"){
+      cout << "Your color pair is: " << colorPair[0] << " & " << colorPair[1] << endl;
+      cout << "This color pair works!" << endl;
     }
-
-    cout << endl;
-
-    // cout << "Red\n";
-    // cout << "Yellow\n";
-    // cout << "Green\n";
-    // cout << "Blue\n";
-    // cout << "Purple\n";
-    // cout << "Pink\n" << endl;
-
-    cin >> color1 >> color2;
-    
- //These are for protanopia and deuteranopia
-    if ((color1 == "Red" && color2 == "Green") || (color1 == "Green" && color2 == "Red")){
-       
-        colorblindness = 1;
+     else if(colorPair[0] == "Red"){
+      cout << "Your color pair is: " << colorPair[0] << " & " << colorPair[1] << endl;
+      cout << "This color pair works!" << endl;
     }
-    else if ((color1 == "Blue" && color2 == "Purple") || (color1 == "Purple" && color2 == "Blue")){
-
-        colorblindness = 1;
-
+     else if(colorPair[0] == "Blue"){
+      if(colorPair[1] == "Green"){
+        cout << "Your color pair is: " << colorPair[0] << " & " << colorPair[1] << endl;
+        cout << "This color pair is invalid. " <<endl;
+      }else{
+       cout << "Your color pair is: " << colorPair[0] << " & " << colorPair[1] << endl;
+       cout << "This color pair works!" << endl;
+      }
     }
-//Trianopia
-    if ((color1 == "Blue" && color2 == "Green") || (color1 == "Green" && color2 == "Blue")){
-        colorblindness  = 2;
-
+    else if(colorPair[0] == "Green"){
+        if(colorPair[1] == "Blue"){
+        cout << "Your color pair is: " << colorPair[0] << " & " << colorPair[1] << endl;
+        cout << "This color pair is invalid. " <<endl;
+      }else{
+        cout << "Your color pair is: " << colorPair[0] << " & " << colorPair[1] << endl;
+        cout << "This color pair works!" << endl;
+      }
+      
     }
-    else if ((color1 == "Yellow" && color2 == "Pink") || (color1 == "Pink" && color2 == "Yellow")){
-        colorblindness = 2;
-
+     else if(colorPair[0] == "Yellow"){
+       if(colorPair[1] == "Orange" || "Pink"){
+        cout << "Your color pair is: " << colorPair[0] << " & " << colorPair[1] << endl;
+        cout << "This color pair is invalid. " <<endl;
+      }else{
+        cout << "Your color pair is: " << colorPair[0] << " & " << colorPair[1] << endl;
+        cout << "This color pair works!" << endl;
+      }
+      
     }
-    switch (colorblindness){
-        case 1:
-        cout << "Individuals with protanopia OR deuteranopia colorblindness would struggle to distinguish between these colors :" <<endl;
-        break;
-        case 2:
-        cout << "Individuals with trianopia colorblindness would struggle to distinguish between these colors" <<endl;
-        break;
-        default:
-        cout << "Those colors are either distingushable or I'm not sure.."<<endl;
-        break;
-
+    else if(colorPair[0] == "Purple"){
+      if(colorPair[1] == "Brown"){
+        cout << "Your color pair is: " << colorPair[0] << " & " << colorPair[1] << endl;
+        cout << "This color pair is invalid. " <<endl;
+      }else{
+        cout << "Your color pair is: " << colorPair[0] << " & " << colorPair[1] << endl;
+        cout << "This color pair works!" << endl;
+      }
+      
     }
-    cout << "\nWould you like to retry? (Type Y or N): ";
+    else if(colorPair[0] == "Cyan"){
+      if(colorPair[1] == "Green" || "White"){
+        cout << "Your color pair is: " << colorPair[0] << " & " << colorPair[1] << endl;
+        cout << "This color pair is invalid. " <<endl;
+      }else{
+        cout << "Your color pair is: " << colorPair[0] << " & " << colorPair[1] << endl;
+        cout << "This color pair works!" << endl;
+      }
+      
+    }
+    else if(colorPair[0] == "White"){
+      if(colorPair[1] == "Yellow" || "Cyan"){
+        cout << "Your color pair is: " << colorPair[0] << " & " << colorPair[1] << endl;
+        cout << "This color pair is invalid. " <<endl;
+      }else{
+        cout << "Your color pair is: " << colorPair[0] << " & " << colorPair[1] << endl;
+        cout << "This color pair works!" << endl;
+      }
+      
+    }
+    else if(colorPair[0] == "Pink"){
+      if(colorPair[1] == "Orange" || "Magenta"){
+        cout << "Your color pair is: " << colorPair[0] << " & " << colorPair[1] << endl;
+        cout << "This color pair is invalid. " <<endl;
+      }else{
+        cout << "Your color pair is: " << colorPair[0] << " & " << colorPair[1] << endl;
+        cout << "This color pair works!" << endl;
+      }
+      
+    }
+    else if(colorPair[0] == "Magenta"){
+      if(colorPair[1] == "Orange" || "Pink"){
+        cout << "Your color pair is: " << colorPair[0] << " & " << colorPair[1] << endl;
+        cout << "This color pair is invalid. " <<endl;
+      }else{
+        cout << "Your color pair is: " << colorPair[0] << " & " << colorPair[1] << endl;
+        cout << "This color pair works!" << endl;
+      }
+      
+    }
+    else if(colorPair[0] == "Orange"){
+      if(colorPair[1] == "Yellow" || "Pink" || "Magenta"){
+        cout << "Your color pair is: " << colorPair[0] << " & " << colorPair[1] << endl;
+        cout << "This color pair is invalid. " <<endl;
+      }else{
+        cout << "Your color pair is: " << colorPair[0] << " & " << colorPair[1] << endl;
+        cout << "This color pair works!" << endl;
+      }
+      
+    }
+    else if(colorPair[0] == "Brown"){
+      if(colorPair[1] == "Purple"){
+        cout << "Your color pair is: " << colorPair[0] << " & " << colorPair[1] << endl;
+        cout << "This color pair is invalid. " <<endl;
+      }else{
+        cout << "Your color pair is: " << colorPair[0] << " & " << colorPair[1] << endl;
+        cout << "This color pair works!" << endl;
+      }
+      
+    }
+    cout << "Would you like to try again? "<< endl;
     cin >> retry;
-} 
+  }
+ if(retry != "Y" && retry != "y"){
+  cout << "Add a second color. " <<endl;
+ }
+
+}while (retry != "Y" && retry != "y");
+
+cout << "Would you like to save your color pair?" << endl;
+cin >> retry;
+if(retry == "Y" || retry == "y"){
+SAVE(colorPair);
 }
+cout << "goodbye";
+
+}
+
 
 
