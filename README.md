@@ -1,6 +1,9 @@
 # ColorVisionProjeccttt!!!!!
 
 ## Description
+Version 3.0
+My program now takes in RGB values and stores the corresponding color. 
+Can compare stored colors with each other.
 
 **version 1.0**
 
