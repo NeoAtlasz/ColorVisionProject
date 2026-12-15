@@ -34,7 +34,16 @@ vector <string> colorPair;
 string color1;
 string retry;
 
+    if(colorPair.size() < 1){
+    cout << "Color blindness shows up in certain individuals, all with diverse color visibility. " << endl;
+    cout << "There are different types and severities of color blindness, the most common being deuteranomaly," << endl;
+    cout << "which is when an individual struggles with identifying green, yellow, and red, as they all will look the same.\n" << endl;
+    cout << endl;
+    cout << "Please input three values to find a color." << endl;
+    }
+
 do{
+   
 cin >> red;
 cin >> blue;
 cin >> green;
@@ -155,13 +164,12 @@ cout << endl;
       }
       
     }
-    cout << "Would you like to try again? "<< endl;
+    cout << "Done? "<< endl;
     cin >> retry;
   }
  if(retry != "Y" && retry != "y"){
   cout << "Add a second color. " <<endl;
  }
-
 }while (retry != "Y" && retry != "y");
 
 cout << "Would you like to save your color pair?" << endl;
